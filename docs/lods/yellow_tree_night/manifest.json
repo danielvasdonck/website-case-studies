@@ -1,0 +1,36 @@
+{
+  "method": "offline night color/light treatment baked into existing diffuse textures; original geometry, UVs, and LODs retained; normal maps omitted for the unlit browser material",
+  "source_folder": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4_Web_Preview\\lods\\yellow_tree",
+  "lods": [
+    {
+      "tier": "high",
+      "source": "yellow_tree_high.glb",
+      "output": "yellow_tree_high_night.glb",
+      "vertices": 2058167,
+      "polygons": 2032176,
+      "materials": 7,
+      "bytes": 12317300,
+      "elapsed_seconds": 5.4
+    },
+    {
+      "tier": "mid",
+      "source": "yellow_tree_mid.glb",
+      "output": "yellow_tree_mid_night.glb",
+      "vertices": 1279743,
+      "polygons": 1007809,
+      "materials": 7,
+      "bytes": 10097936,
+      "elapsed_seconds": 2.8
+    },
+    {
+      "tier": "low",
+      "source": "yellow_tree_low_simplified.glb",
+      "output": "yellow_tree_low_night.glb",
+      "vertices": 185087,
+      "polygons": 79614,
+      "materials": 7,
+      "bytes": 1663924,
+      "elapsed_seconds": 0.4
+    }
+  ]
+}

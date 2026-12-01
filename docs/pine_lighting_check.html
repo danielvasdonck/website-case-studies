@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pine baked lighting check</title>
+<style>body{margin:0;background:#08111b;color:#e9eef2;font:14px system-ui}canvas{display:block}#status{position:absolute;top:12px;left:12px;padding:8px;background:#08111bcc;max-width:400px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
+<body><div id="status">Loading pine…</div><script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#08111b');
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.05,500);
+const controls=new OrbitControls(camera,renderer.domElement);
+const query=new URLSearchParams(location.search),family=query.get('family')||'pine',tier=query.get('tier')||'low';
+const loader=new GLTFLoader();loader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/'));
+try{
+const {scene:tree}=await loader.loadAsync(`./lods/${family}_night/${family}_${tier}_night.glb?v=pine-night-2`);
+const bark=await new THREE.TextureLoader().loadAsync('./lods/yellow_tree_night/yellow_bark_v2_1024.jpg');
+bark.colorSpace=THREE.SRGBColorSpace;bark.flipY=false;bark.wrapS=bark.wrapT=THREE.RepeatWrapping;bark.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+const materials=new Map();let vertices=0;
+tree.traverse(o=>{if(!o.isMesh)return;const color=o.geometry.getAttribute('color');if(!color)throw Error('Missing baked colors');vertices+=color.count;
+const convert=m=>{if(materials.has(m))return materials.get(m);const basic=new THREE.MeshBasicMaterial({color:m.color.clone().multiplyScalar(/bark/i.test(m.name)?1.5:/needles/i.test(m.name)?3:2),map:/bark/i.test(m.name)?bark:m.map,vertexColors:true,side:m.side,toneMapped:false});materials.set(m,basic);return basic;};o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);});
+scene.add(tree);const box=new THREE.Box3().setFromObject(tree),size=box.getSize(new THREE.Vector3()),target=box.getCenter(new THREE.Vector3());
+controls.target.copy(target);camera.position.copy(target).add(new THREE.Vector3(size.y*.75,size.y*.12,size.y*1.2));controls.update();
+renderer.setAnimationLoop(()=>{renderer.render(scene,camera);document.getElementById('status').textContent=`${family} · ${tier} · baked lighting · ${renderer.info.render.calls} draw calls · ${renderer.info.render.triangles.toLocaleString()} triangles · ${vertices.toLocaleString()} vertices`;});
+}catch(e){document.getElementById('status').textContent=e.stack;console.error(e);}
+onresize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);};
+</script></body></html>

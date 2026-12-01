@@ -1,0 +1,65 @@
+[
+  {
+    "family": "pine",
+    "tier": "high",
+    "file": "lods/pine_night/pine_high_night.glb",
+    "bytes": 14504308,
+    "triangles": 1784448
+  },
+  {
+    "family": "pine",
+    "tier": "mid",
+    "file": "lods/pine_night/pine_mid_night.glb",
+    "bytes": 7866508,
+    "triangles": 889130
+  },
+  {
+    "family": "pine",
+    "tier": "low",
+    "file": "lods/pine_night/pine_low_night.glb",
+    "bytes": 4956460,
+    "triangles": 194277
+  },
+  {
+    "family": "pine_forked",
+    "tier": "high",
+    "file": "lods/pine_forked_night/pine_forked_high_night.glb",
+    "bytes": 20239864,
+    "triangles": 2549246
+  },
+  {
+    "family": "pine_forked",
+    "tier": "mid",
+    "file": "lods/pine_forked_night/pine_forked_mid_night.glb",
+    "bytes": 11145368,
+    "triangles": 1271472
+  },
+  {
+    "family": "pine_forked",
+    "tier": "low",
+    "file": "lods/pine_forked_night/pine_forked_low_night.glb",
+    "bytes": 6851760,
+    "triangles": 268027
+  },
+  {
+    "family": "pine_02",
+    "tier": "high",
+    "file": "lods/pine_02_night/pine_02_high_night.glb",
+    "bytes": 11145000,
+    "triangles": 1989838
+  },
+  {
+    "family": "pine_02",
+    "tier": "mid",
+    "file": "lods/pine_02_night/pine_02_mid_night.glb",
+    "bytes": 8100664,
+    "triangles": 992489
+  },
+  {
+    "family": "pine_02",
+    "tier": "low",
+    "file": "lods/pine_02_night/pine_02_low_night.glb",
+    "bytes": 5149764,
+    "triangles": 208409
+  }
+]

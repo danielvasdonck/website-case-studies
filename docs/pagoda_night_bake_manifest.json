@@ -1,0 +1,192 @@
+{
+  "source_blend": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4.blend",
+  "source_instances": 4,
+  "source_mesh_objects": 80,
+  "source_triangles_per_instance": 469306,
+  "placements": [
+    {
+      "name": "PAGODA | append this collection",
+      "transform": {
+        "p": [
+          -35.68537139892578,
+          3.469552516937256,
+          25.29703140258789
+        ],
+        "q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "s": [
+          1.6335678100585938,
+          1.6335678100585938,
+          1.6335678100585938
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "PAGODA | append this collection.001",
+      "transform": {
+        "p": [
+          41.048526763916016,
+          3.00754714012146,
+          2.428009033203125
+        ],
+        "q": [
+          0.0,
+          0.11036010086536407,
+          0.0,
+          0.9938916563987732
+        ],
+        "s": [
+          1.6335678100585938,
+          1.6335678100585938,
+          1.6335678100585938
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "PAGODA | append this collection.002",
+      "transform": {
+        "p": [
+          19.214380264282227,
+          3.00754714012146,
+          3.0121052265167236
+        ],
+        "q": [
+          0.0,
+          -0.06959720700979233,
+          0.0,
+          0.9975751638412476
+        ],
+        "s": [
+          1.6335678100585938,
+          1.6335678100585938,
+          1.6335678100585938
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "PAGODA | append this collection.003",
+      "transform": {
+        "p": [
+          42.45819091796875,
+          3.119777202606201,
+          20.57269859313965
+        ],
+        "q": [
+          0.0,
+          -0.20994286239147186,
+          0.0,
+          0.9777137041091919
+        ],
+        "s": [
+          1.6335679292678833,
+          1.6335679292678833,
+          1.6335678100585938
+        ]
+      },
+      "source": "instance"
+    }
+  ],
+  "browser_bounds": [
+    {
+      "name": "PAGODA | append this collection",
+      "min": [
+        -36.62744903564453,
+        2.953042984008789,
+        24.077285766601562
+      ],
+      "max": [
+        -35.266197204589844,
+        6.20097541809082,
+        25.438335418701172
+      ]
+    },
+    {
+      "name": "PAGODA | append this collection.001",
+      "min": [
+        39.86181640625,
+        2.491037368774414,
+        1.1460199356079102
+      ],
+      "max": [
+        41.48849105834961,
+        5.738969802856445,
+        2.772535800933838
+      ]
+    },
+    {
+      "name": "PAGODA | append this collection.002",
+      "min": [
+        18.26180648803711,
+        2.491037368774414,
+        1.673362374305725
+      ],
+      "max": [
+        19.798864364624023,
+        5.738969802856445,
+        3.21024489402771
+      ]
+    },
+    {
+      "name": "PAGODA | append this collection.003",
+      "min": [
+        41.5411491394043,
+        2.6032676696777344,
+        19.073726654052734
+      ],
+      "max": [
+        43.341156005859375,
+        5.851200103759766,
+        20.873628616333008
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "tier": "high",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\lods\\pagoda_high_night.glb",
+      "bytes": 1250572,
+      "triangles": 469306,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 372990,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\textures\\pagoda_high_night.jpg",
+      "texture_bytes": 613737,
+      "uv_resolution": 2048,
+      "vertex_count_blender": 297045
+    },
+    {
+      "tier": "mid",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\lods\\pagoda_mid_night.glb",
+      "bytes": 792656,
+      "triangles": 187721,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 191759,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\textures\\pagoda_mid_night.jpg",
+      "texture_bytes": 233416,
+      "uv_resolution": 1024,
+      "vertex_count_blender": 155402
+    },
+    {
+      "tier": "low",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\lods\\pagoda_low_night.glb",
+      "bytes": 454164,
+      "triangles": 56279,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 97781,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\pagoda_night_bake\\textures\\pagoda_low_night.jpg",
+      "texture_bytes": 57262,
+      "uv_resolution": 512,
+      "vertex_count_blender": 81537
+    }
+  ],
+  "seconds": 142.4
+}

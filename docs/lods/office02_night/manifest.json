@@ -1,0 +1,53 @@
+{
+  "source": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4.blend",
+  "source_mtime": 1796089700.3123024,
+  "placements": [
+    {
+      "name": "OFFICE BLOCK 02 | append this collection",
+      "source": "collection",
+      "transform": {
+        "p": [
+          -32.327762603759766,
+          3.9370527267456055,
+          -31.2618465423584
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "s": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lods": [
+    {
+      "tier": "high",
+      "bytes": 1588588,
+      "triangles": 67262,
+      "draw_primitives": 1,
+      "resolution": 4096
+    },
+    {
+      "tier": "mid",
+      "bytes": 719788,
+      "triangles": 36835,
+      "draw_primitives": 1,
+      "resolution": 2048
+    },
+    {
+      "tier": "low",
+      "bytes": 287456,
+      "triangles": 11783,
+      "draw_primitives": 1,
+      "resolution": 1024
+    }
+  ],
+  "interior": "Opaque baked warm glazing; interior furniture removed",
+  "runtime_material": "Opaque unlit baked atlas; no real-time office lights"
+}

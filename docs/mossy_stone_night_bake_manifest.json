@@ -1,0 +1,297 @@
+{
+  "source_blend": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4.blend",
+  "source_instances": 7,
+  "source_mesh_objects": 7,
+  "source_triangles_per_instance": 1107304,
+  "placements": [
+    {
+      "name": "MOSSY STONE | append this collection",
+      "transform": {
+        "p": [
+          -62.3958740234375,
+          3.159724235534668,
+          5.95952033996582
+        ],
+        "q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "s": [
+          2.1601412296295166,
+          2.1601412296295166,
+          2.1601412296295166
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | append this collection.001",
+      "transform": {
+        "p": [
+          -52.2645378112793,
+          2.6406240463256836,
+          17.46859359741211
+        ],
+        "q": [
+          -0.07525987923145294,
+          -0.8727285265922546,
+          0.14252740144729614,
+          0.4608328938484192
+        ],
+        "s": [
+          2.1601412296295166,
+          2.1601412296295166,
+          2.1601412296295166
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | append this collection.002",
+      "transform": {
+        "p": [
+          -6.330530166625977,
+          3.159724235534668,
+          5.95952033996582
+        ],
+        "q": [
+          0.0,
+          0.3487395942211151,
+          -5.960464477539063e-08,
+          0.9372196793556213
+        ],
+        "s": [
+          2.1601412296295166,
+          2.1601412296295166,
+          2.1601412296295166
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | append this collection.003",
+      "transform": {
+        "p": [
+          43.00668716430664,
+          2.846627950668335,
+          3.514659881591797
+        ],
+        "q": [
+          0.0,
+          0.3487396240234375,
+          -7.450580596923828e-08,
+          0.9372196793556213
+        ],
+        "s": [
+          1.2405601739883423,
+          1.2405601739883423,
+          1.2405602931976318
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | append this collection.004",
+      "transform": {
+        "p": [
+          37.95117950439453,
+          2.952608108520508,
+          36.0179328918457
+        ],
+        "q": [
+          0.1993013173341751,
+          0.909911036491394,
+          -0.07783672213554382,
+          0.35536229610443115
+        ],
+        "s": [
+          1.2405602931976318,
+          1.2405602931976318,
+          1.2405602931976318
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | append this collection.005",
+      "transform": {
+        "p": [
+          46.20657730102539,
+          2.5463500022888184,
+          28.380592346191406
+        ],
+        "q": [
+          0.059947311878204346,
+          -0.4282229244709015,
+          0.20195791125297546,
+          0.8787744045257568
+        ],
+        "s": [
+          1.2405604124069214,
+          1.2405601739883423,
+          1.2405602931976318
+        ]
+      },
+      "source": "instance"
+    },
+    {
+      "name": "MOSSY STONE | original visible collection",
+      "transform": {
+        "p": [
+          -34.0311393737793,
+          3.2098584175109863,
+          1.6089972257614136
+        ],
+        "q": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "s": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "source": "instance"
+    }
+  ],
+  "browser_bounds": [
+    {
+      "name": "MOSSY STONE | append this collection",
+      "min": [
+        -64.62071228027344,
+        2.3086495399475098,
+        3.6134257316589355
+      ],
+      "max": [
+        -61.756839752197266,
+        3.785926103591919,
+        7.1891398429870605
+      ]
+    },
+    {
+      "name": "MOSSY STONE | append this collection.001",
+      "min": [
+        -53.64035415649414,
+        1.028639793395996,
+        14.870124816894531
+      ],
+      "max": [
+        -49.07242202758789,
+        3.823096513748169,
+        19.493972778320312
+      ]
+    },
+    {
+      "name": "MOSSY STONE | append this collection.002",
+      "min": [
+        -9.547821044921875,
+        2.3086495399475098,
+        3.7663557529449463
+      ],
+      "max": [
+        -5.043142318725586,
+        3.785926580429077,
+        8.344404220581055
+      ]
+    },
+    {
+      "name": "MOSSY STONE | append this collection.003",
+      "min": [
+        41.15901184082031,
+        2.3578591346740723,
+        2.255134344100952
+      ],
+      "max": [
+        43.746028900146484,
+        3.2062532901763916,
+        4.884289264678955
+      ]
+    },
+    {
+      "name": "MOSSY STONE | append this collection.004",
+      "min": [
+        36.67219161987305,
+        1.915801763534546,
+        35.24995422363281
+      ],
+      "max": [
+        39.38977813720703,
+        3.7738115787506104,
+        37.87459945678711
+      ]
+    },
+    {
+      "name": "MOSSY STONE | append this collection.005",
+      "min": [
+        44.84120178222656,
+        1.5164947509765625,
+        26.520177841186523
+      ],
+      "max": [
+        47.589046478271484,
+        3.360481023788452,
+        29.14083480834961
+      ]
+    },
+    {
+      "name": "MOSSY STONE | original visible collection",
+      "min": [
+        -35.06108856201172,
+        2.8158681392669678,
+        0.5229133367538452
+      ],
+      "max": [
+        -33.73530960083008,
+        3.4997477531433105,
+        2.1782283782958984
+      ]
+    }
+  ],
+  "lods": [
+    {
+      "tier": "high",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\lods\\mossy_stone_high_night.glb",
+      "bytes": 615540,
+      "triangles": 19660,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 14516,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\textures\\mossy_stone_high_night.jpg",
+      "texture_bytes": 5347099,
+      "uv_resolution": 2048,
+      "vertex_count_blender": 9832
+    },
+    {
+      "tier": "mid",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\lods\\mossy_stone_mid_night.glb",
+      "bytes": 212508,
+      "triangles": 7864,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 6424,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\textures\\mossy_stone_mid_night.jpg",
+      "texture_bytes": 1683519,
+      "uv_resolution": 1024,
+      "vertex_count_blender": 3934
+    },
+    {
+      "tier": "low",
+      "file": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\lods\\mossy_stone_low_night.glb",
+      "bytes": 65448,
+      "triangles": 1966,
+      "primitives": 1,
+      "images": 1,
+      "vertices": 1819,
+      "texture": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\mossy_stone_night_bake\\textures\\mossy_stone_low_night.jpg",
+      "texture_bytes": 433072,
+      "uv_resolution": 512,
+      "vertex_count_blender": 985
+    }
+  ],
+  "seconds": 237.4
+}

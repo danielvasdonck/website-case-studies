@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "scope": "9 Black Pine placements, three variants, three LODs each",
+  "comparison": "Same focus camera, fixed draw distance, same chunk-loading correction in both pages",
+  "baselineFPS": [
+    27,
+    26,
+    27,
+    27,
+    26,
+    27,
+    27,
+    27
+  ],
+  "bakedFPS": [
+    31,
+    28,
+    29,
+    29,
+    29,
+    27,
+    29,
+    29
+  ],
+  "drawCalls": 336,
+  "triangles": 16510522,
+  "loadedChunks": 20,
+  "visibleLODCounts": "3 high / 3 mid / 56 low",
+  "viewRadiusMetres": 129,
+  "browserErrors": 0,
+  "note": "Short local sample; not a benchmark guarantee for all viewpoints or devices."
+}

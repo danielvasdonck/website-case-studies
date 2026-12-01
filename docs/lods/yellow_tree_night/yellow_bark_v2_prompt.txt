@@ -1,0 +1,7 @@
+Generated with the built-in image_gen tool on 2026-11-25.
+
+Create a seamless square tileable tree bark base-color texture for a 3D deciduous tree trunk. This is a production texture map, flat front-facing orthographic crop, edge to edge bark only, not a picture of a tree. Mature deciduous maple/oak-like gray-brown bark with irregular mostly vertical fissures, narrow interlocking ridges, small angular flaky plates, crisp fine pores, natural non-periodic variation. Moderately fine scale: roughly 12 to 18 irregular major ridges across the tile with many smaller details. Desaturated cool gray-brown with restrained warm brown accents; medium-dark bark, clearly readable detail. Subtle natural crevice shading can be included but no directional sunlight, no glossy highlights, no dramatic light gradient, no black holes. Seamless in both axes, pattern should continue across all four edges. High resolution 2048 by 2048, highly sharp detailed surface with no blur or noise grain overlay. No moss, leaves, branches, foliage, background, frame, lettering, watermark. Avoid regular sinusoidal stripes, wood planks, sawn wood grain, rubber-like waves or oversized repeating knots.
+
+The returned image was 1254 x 1254. The browser asset was converted to a
+1024 x 1024 JPEG at quality 92. This file is shared by all three Yellow Tree
+LODs and all five placements through index_night_ground_bake.html.

@@ -1,0 +1,22 @@
+{
+  "family": "japanese_maple",
+  "tier": "low",
+  "source": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4_Web_Preview\\lods\\japanese_maple\\japanese_maple_low.glb",
+  "output": "C:\\Users\\ukama\\OneDrive\\Documenten\\ChatGPT\\Website Case Studies\\generated\\Park4_Night_Ground_Bake_Test\\japanese_maple_vertex_night_bake\\japanese_maple\\japanese_maple_low_night.glb",
+  "bytes": 4271648,
+  "source_bytes": 6781792,
+  "vertices": 375208,
+  "polygons": 326567,
+  "lighting": [
+    {
+      "object": "japanese_maple_low",
+      "light_mean": [
+        0.07358682155609131,
+        0.08180484175682068,
+        0.1173391342163086
+      ],
+      "light_max": 0.8606888055801392
+    }
+  ],
+  "seconds": 15.0
+}

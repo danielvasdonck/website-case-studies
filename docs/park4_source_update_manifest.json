@@ -1,0 +1,313 @@
+{
+  "source_blend": "C:\\Users\\ukama\\OneDrive\\Documenten\\Mind Melt\\Website Creative\\Park_Browser\\Park_4.blend",
+  "static_updates": [
+    {
+      "name": "Bush_008",
+      "min": [
+        -37.15380859375,
+        5.999417781829834,
+        -22.317289352416992
+      ],
+      "max": [
+        -33.506568908691406,
+        7.17185115814209,
+        -18.244770050048828
+      ],
+      "materials": [
+        "Shrub foliage | 0",
+        "Shrub foliage | 1",
+        "Shrub foliage | 2",
+        "Shrub foliage | 3",
+        "Bark | aged pine"
+      ]
+    },
+    {
+      "name": "Bush_009",
+      "min": [
+        -36.533912658691406,
+        5.110097885131836,
+        -18.169357299804688
+      ],
+      "max": [
+        -33.423667907714844,
+        6.11381196975708,
+        -14.813665390014648
+      ],
+      "materials": [
+        "Shrub foliage | 0",
+        "Shrub foliage | 1",
+        "Shrub foliage | 2",
+        "Shrub foliage | 3",
+        "Bark | aged pine"
+      ]
+    },
+    {
+      "name": "Bush_010",
+      "min": [
+        -35.699859619140625,
+        5.688175678253174,
+        -20.86149024963379
+      ],
+      "max": [
+        -30.167442321777344,
+        7.229169845581055,
+        -15.90918254852295
+      ],
+      "materials": [
+        "Shrub foliage | 0",
+        "Shrub foliage | 1",
+        "Shrub foliage | 2",
+        "Shrub foliage | 3",
+        "Bark | aged pine"
+      ]
+    },
+    {
+      "name": "Fern_or_sedge_002_0",
+      "min": [
+        -34.9749641418457,
+        5.459898471832275,
+        -19.063772201538086
+      ],
+      "max": [
+        -31.971607208251953,
+        6.4756903648376465,
+        -16.039670944213867
+      ],
+      "materials": [
+        "Fern green",
+        "Fern tips",
+        "Fern stems"
+      ]
+    },
+    {
+      "name": "Garden edge shrub 002",
+      "min": [
+        -35.85467529296875,
+        5.84193754196167,
+        -21.580575942993164
+      ],
+      "max": [
+        -32.61709976196289,
+        7.432453155517578,
+        -17.476974487304688
+      ],
+      "materials": [
+        "Shrub foliage | 0",
+        "Shrub foliage | 1",
+        "Shrub foliage | 2",
+        "Shrub foliage | 3",
+        "Bark | aged pine"
+      ]
+    },
+    {
+      "name": "Garden grouping stone 120",
+      "min": [
+        -34.56354904174805,
+        4.605175971984863,
+        -18.139543533325195
+      ],
+      "max": [
+        -32.4301643371582,
+        6.822360038757324,
+        -16.02474021911621
+      ],
+      "materials": [
+        "Rocks | weathered granite"
+      ]
+    },
+    {
+      "name": "Grass_patch_037 | 548 blades",
+      "min": [
+        -56.00277328491211,
+        1.7146925926208496,
+        -13.995813369750977
+      ],
+      "max": [
+        -41.996910095214844,
+        4.031428337097168,
+        -2.0535006523132324
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_038 | 993 blades",
+      "min": [
+        -56.00727081298828,
+        3.086064338684082,
+        -28.024314880371094
+      ],
+      "max": [
+        -42.00124740600586,
+        5.9317626953125,
+        -14.01270580291748
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_039 | 453 blades",
+      "min": [
+        -56.00822448730469,
+        3.45499849319458,
+        -36.875831604003906
+      ],
+      "max": [
+        -41.97584533691406,
+        5.878655433654785,
+        -27.960704803466797
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_050 | 748 blades",
+      "min": [
+        -41.97076416015625,
+        1.781921625137329,
+        -14.036087036132812
+      ],
+      "max": [
+        -28.008255004882812,
+        4.679736614227295,
+        0.038651060312986374
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_051 | 1023 blades",
+      "min": [
+        -42.07179641723633,
+        4.112238883972168,
+        -27.996234893798828
+      ],
+      "max": [
+        -27.969972610473633,
+        7.042866230010986,
+        -13.95706844329834
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_052 | 628 blades",
+      "min": [
+        -42.01172637939453,
+        3.448781967163086,
+        -42.026145935058594
+      ],
+      "max": [
+        -27.9791316986084,
+        6.8131303787231445,
+        -27.930030822753906
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_062 | 991 blades",
+      "min": [
+        -28.03180694580078,
+        1.8876278400421143,
+        0.012710558250546455
+      ],
+      "max": [
+        -13.978992462158203,
+        2.9328837394714355,
+        14.0321626663208
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Grass_patch_064 | 806 blades",
+      "min": [
+        -28.051801681518555,
+        3.182023048400879,
+        -28.02273178100586
+      ],
+      "max": [
+        -13.963338851928711,
+        6.680752754211426,
+        -13.998529434204102
+      ],
+      "materials": [
+        "Grass blade | 0",
+        "Grass blade | 1",
+        "Grass blade | 2"
+      ]
+    },
+    {
+      "name": "Landscape rock 002",
+      "min": [
+        -33.67311096191406,
+        4.861257553100586,
+        -18.00350570678711
+      ],
+      "max": [
+        -31.92688751220703,
+        6.260324478149414,
+        -16.116493225097656
+      ],
+      "materials": [
+        "Rocks | weathered granite"
+      ]
+    },
+    {
+      "name": "Moss planting bed 002",
+      "min": [
+        -37.63877868652344,
+        4.723901748657227,
+        -20.736141204833984
+      ],
+      "max": [
+        -30.96122169494629,
+        6.234043121337891,
+        -15.383856773376465
+      ],
+      "materials": [
+        "Moss | olive green cushions"
+      ]
+    }
+  ],
+  "static_update_lods": {
+    "high_file": "Park4_Static_Updates_high.glb",
+    "low_file": "Park4_Static_Updates_low.glb",
+    "source_triangles": 43954,
+    "high_triangles": 43954,
+    "low_triangles": 13186,
+    "high_bytes": 538948,
+    "low_bytes": 210752
+  },
+  "turf_lods": {
+    "high_file": "Park_4_turf_surface_high.glb",
+    "low_file": "Park_4_turf_surface_low.glb",
+    "source_triangles": 211148,
+    "high_triangles": 211148,
+    "low_triangles": 42228,
+    "high_bytes": 6323436,
+    "low_bytes": 5011176
+  }
+}
