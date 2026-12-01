@@ -1,7 +1,7 @@
 Park 4 browser test
 ===================
 
-Source: C:\Users\ukama\OneDrive\Documenten\Mind Melt\Website Creative\Park_Browser\Park_4.blend
+
 
 This version uses Park 4 placements and the current Park_4.blend source. It keeps the
 spatial chunk streaming and LOD setup, reuses static Park 3 chunks where their geometry
