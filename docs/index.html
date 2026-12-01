@@ -71,6 +71,7 @@
   <div id="walk-hint">WASD / arrow keys to walk · hold and drag left mouse to look · Shift to move faster · Esc to return to orbit</div>
   <script type="module">
     import * as THREE from 'three';
+    import { gardenStoneNight, applyGardenStoneBake } from './garden-stones.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
@@ -164,6 +165,7 @@
     scene.add(fillLight);
     function applySkyTheme() {
       const night = $('night-sky').checked;
+      gardenStoneNight.value = Number(night);
       scene.background = night ? nightSkyTexture : daySkyColor.clone();
       distanceFog.color.copy(night ? nightFogColor : daySkyColor);
       hemisphereLight.intensity = night ? 0.24 : 1.8;
@@ -1030,6 +1032,7 @@
       const groups = new Map();
       root.traverse((object) => {
         if (!object.isMesh || object.isSkinnedMesh || object.isInstancedMesh || object.morphTargetInfluences) return;
+        if (object.geometry.hasAttribute('_gardenbake')) applyGardenStoneBake(object);
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         if (materials.some((material) => !material || material.transparent || material.transmission > 0)) return;
         const localMatrix = rootInverse.clone().multiply(object.matrixWorld);
@@ -1784,7 +1787,7 @@
       refreshChunkStatus();
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
-        const gltf = await loader.loadAsync(url);
+        const gltf = await loader.loadAsync(url + '?v=garden-stones-1');
         const root = gltf.scene;
         removeExcludedNodes(root);
         root.updateMatrixWorld(true);
@@ -1976,8 +1979,8 @@
           loader.loadAsync('./Park_4_paths.glb'),
           loader.loadAsync('./Park4_BRIDGE.glb'),
           loader.loadAsync('./Park4_Landscape_Rock_030.glb'),
-          loader.loadAsync('./Park4_Static_Updates_high.glb'),
-          loader.loadAsync('./Park4_Static_Updates_low.glb'),
+          loader.loadAsync('./Park4_Static_Updates_high.glb?v=garden-stones-1'),
+          loader.loadAsync('./Park4_Static_Updates_low.glb?v=garden-stones-1'),
           loader.loadAsync('./Park4_Night_Landscape.glb?v=20261125-purple-2k'),
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
@@ -2046,6 +2049,13 @@
         // Optional close view for sharing the updated tree; normal entry stays unchanged.
         const viewParams = new URLSearchParams(location.search);
         const focusFamily = { 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
+        if (viewParams.get('focus') === 'garden-stone') {
+          // Garden grouping stone 121.001 beside the main plaza.
+          controls.target.set(-1.47, 3.28, -14.84);
+          camera.position.copy(controls.target).add(new THREE.Vector3(-2.55, 1.05, 3.15));
+          controls.update();
+          updateCameraClipping();
+        }
         if (focusFamily) {
           const tree = instances.find((instance) => instance.family === focusFamily);
           const prototype = prototypes.get(`${focusFamily}:low`);
