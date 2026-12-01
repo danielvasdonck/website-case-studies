@@ -1969,19 +1969,20 @@
         initializePark4StaticUpdates(updates);
         initializeChunks(manifest);
         setStatus('Loading current Park 4 paths, garden meshes, buildings, bridge, and turf…', 30);
-        const [compactPlazaGltf, officeBlockGltf, turfLowGltf, pathsGltf, bridgeGltf, updatesHighGltf, updatesLowGltf, nightLandscapeGltf, nightTurfLowGltf, nightPlazaGltf] = await Promise.all([
+        const [compactPlazaGltf, officeBlockGltf, turfLowGltf, pathsGltf, bridgeGltf, rock030Gltf, updatesHighGltf, updatesLowGltf, nightLandscapeGltf, nightTurfLowGltf, nightPlazaGltf] = await Promise.all([
           loader.loadAsync('./Park_4_plaza_compact.glb'),
           Promise.resolve({ scene: new THREE.Group() }), // Replaced by the current OFFICE BLOCK 02 LOD family.
           loader.loadAsync('./Park_4_turf_surface_low.glb'),
           loader.loadAsync('./Park_4_paths.glb'),
           loader.loadAsync('./Park4_BRIDGE.glb'),
+          loader.loadAsync('./Park4_Landscape_Rock_030.glb'),
           loader.loadAsync('./Park4_Static_Updates_high.glb'),
           loader.loadAsync('./Park4_Static_Updates_low.glb'),
           loader.loadAsync('./Park4_Night_Landscape.glb?v=20261125-purple-2k'),
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
         ]);
-        for (const extra of [compactPlazaGltf.scene, officeBlockGltf.scene, pathsGltf.scene, bridgeGltf.scene]) {
+        for (const extra of [compactPlazaGltf.scene, officeBlockGltf.scene, pathsGltf.scene, bridgeGltf.scene, rock030Gltf.scene]) {
           staticRoot.add(extra);
           extra.updateMatrixWorld(true);
           window.parkBatchCount += batchRepeatedMeshes(extra);

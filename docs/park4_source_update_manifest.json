@@ -290,6 +290,22 @@
       "materials": [
         "Moss | olive green cushions"
       ]
+    },
+    {
+      "name": "Landscape rock 030",
+      "min": [
+        23.448387145996094,
+        60.54077911376953,
+        4.55462646484375
+      ],
+      "max": [
+        25.825401306152344,
+        62.93153381347656,
+        5.994484901428223
+      ],
+      "materials": [
+        "Rocks | weathered granite"
+      ]
     }
   ],
   "static_update_lods": {
