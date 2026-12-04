@@ -858,37 +858,12 @@
         10.110573,
         3.788143
       ],
-      "meshCount": 23,
-      "polygons": 838188,
-      "bytes": 3324654,
+      "meshCount": 10,
+      "polygons": 589548,
+      "bytes": 1383556,
       "lowFile": "./chunks_low/park_x2_z1_low.gltf",
-      "lowPolygons": 172836,
-      "lowBytes": 1806964
-    },
-    {
-      "id": "park_x2_z0",
-      "file": "./chunks/park_x2_z0.gltf",
-      "center": [
-        32.371593,
-        6.804274,
-        -1.747088
-      ],
-      "min": [
-        27.85396,
-        2.676644,
-        -5.375938
-      ],
-      "max": [
-        36.889225,
-        10.931904,
-        1.881761
-      ],
-      "meshCount": 33,
-      "polygons": 572340,
-      "bytes": 4326384,
-      "lowFile": "./chunks_low/park_x2_z0_low.gltf",
-      "lowPolygons": 114980,
-      "lowBytes": 2495245
+      "lowPolygons": 74502,
+      "lowBytes": 670997
     },
     {
       "id": "park_x2_z-2",

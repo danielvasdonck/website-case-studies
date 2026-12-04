@@ -1353,6 +1353,28 @@
       },
       "source": "instance",
       "name": "TREE 3 | editable 3D geometry.003"
+    },
+    {
+      "name": "TREE 3 | editable 3D geometry.002 (source collection)",
+      "source": "collection",
+      "transform": {
+        "p": [
+          32.43916320800781,
+          3.224384307861328,
+          -0.32513427734375
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "s": [
+          1,
+          1,
+          1
+        ]
+      }
     }
   ],
   "pine_forked": [

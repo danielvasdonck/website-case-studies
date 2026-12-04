@@ -71,6 +71,7 @@
   <div id="walk-hint">WASD / arrow keys to walk · hold and drag left mouse to look · Shift to move faster · Esc to return to orbit</div>
   <script type="module">
     import * as THREE from 'three';
+    import { prepareTree3, updateTree3Theme } from './tree-3-lighting.js';
     import { gardenStoneNight, applyGardenStoneBake } from './garden-stones.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -91,7 +92,7 @@
       lantern:    { label: 'Lantern',    files: { high: './lods/lantern_night/lantern_high_night.glb', mid: './lods/lantern_night/lantern_mid_night.glb', low: './lods/lantern_night/lantern_low_night.glb' } },
       plaza_big:  { label: 'Large plaza', files: { high: './lods/plaza_big/plaza_big_high.glb', mid: './lods/plaza_big/plaza_big_mid.glb', low: './lods/plaza_big/plaza_big_low.glb' } },
       japanese_maple: { label: 'Japanese maple', files: { high: './lods/japanese_maple_night/japanese_maple_high_night.glb', mid: './lods/japanese_maple_night/japanese_maple_mid_night.glb', low: './lods/japanese_maple_night/japanese_maple_low_night.glb' } },
-      tree_3: { label: 'Tree 3', files: { high: './lods/tree_3/tree_3_high.glb', mid: './lods/tree_3/tree_3_mid.glb', low: './lods/tree_3/tree_3_low.glb' } },
+      tree_3: { label: 'Tree 3', files: { high: './lods/tree_3/tree_3_high.glb?v=moonlight-1', mid: './lods/tree_3/tree_3_mid.glb?v=moonlight-1', low: './lods/tree_3/tree_3_low.glb?v=moonlight-1' } },
       pine_forked: { label: 'Forked Japanese pine', files: { high: './lods/pine_forked_night/pine_forked_high_night.glb', mid: './lods/pine_forked_night/pine_forked_mid_night.glb', low: './lods/pine_forked_night/pine_forked_low_night.glb' } },
       pine_02: { label: 'Japanese Black Pine 02', files: { high: './lods/pine_02_night/pine_02_high_night.glb', mid: './lods/pine_02_night/pine_02_mid_night.glb', low: './lods/pine_02_night/pine_02_low_night.glb' } },
       japanese_temple: { label: 'Japanese Temple', files: { high: './lods/japanese_temple/japanese_temple_high.glb', mid: './lods/japanese_temple/japanese_temple_mid.glb', low: './lods/japanese_temple/japanese_temple_low.glb' } },
@@ -1135,6 +1136,7 @@
       const request = loader.loadAsync(url).then(async (gltf) => {
         const root = gltf.scene;
         removeExcludedNodes(root);
+        if (family === 'tree_3') prepareTree3(root, $('night-sky').checked);
         if (family === 'lantern') {
           const bakedMaterials = new Map();
           root.traverse((object) => {
@@ -1787,7 +1789,8 @@
       refreshChunkStatus();
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
-        const gltf = await loader.loadAsync(url + '?v=garden-stones-1');
+        const chunkVersion = ['park_x2_z0', 'park_x2_z1'].includes(state.entry.id) ? 'tree-3-moonlight-1' : 'garden-stones-1';
+        const gltf = await loader.loadAsync(url + '?v=' + chunkVersion);
         const root = gltf.scene;
         removeExcludedNodes(root);
         root.updateMatrixWorld(true);
@@ -1955,7 +1958,10 @@
       highFpsSamples = 0;
       if (!$('adaptive-distance').checked) viewRange.target = viewRange.current;
     });
-    $('night-sky').addEventListener('change', applySkyTheme);
+    $('night-sky').addEventListener('change', () => {
+      applySkyTheme();
+      updateTree3Theme(scene, prototypes, $('night-sky').checked);
+    });
     $('night-ground-bake').addEventListener('change', applyNightGroundMode);
     $('night-plaza-bake').addEventListener('change', applyNightPlazaMode);
 
@@ -1963,7 +1969,7 @@
       try {
         setStatus('Reading Park 4 scene manifests…', 3);
         const [manifestResponse, updatesResponse] = await Promise.all([
-          fetch('./chunks/manifest.json'),
+          fetch('./chunks/manifest.json?v=tree-3-source-1'),
           fetch('./park4_source_update_manifest.json')
         ]);
         if (!manifestResponse.ok) throw new Error(`Could not load chunks/manifest.json (${manifestResponse.status})`);
@@ -2027,7 +2033,7 @@
         window.parkBatchCount += batchRepeatedMeshes(park4StaticUpdateHigh);
         window.parkBatchCount += batchRepeatedMeshes(park4StaticUpdateLow);
         setStatus('Reading Blender placements…', 55);
-        const response = await fetch('./placements.json');
+        const response = await fetch('./placements.json?v=tree-3-source-1');
         if (!response.ok) throw new Error(`Could not load placements.json (${response.status})`);
         const placements = await response.json();
         addPlacements(placements);
@@ -2048,7 +2054,7 @@
         fitPark(false);
         // Optional close view for sharing the updated tree; normal entry stays unchanged.
         const viewParams = new URLSearchParams(location.search);
-        const focusFamily = { 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
+        const focusFamily = { 'tree-3': 'tree_3', 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
         if (viewParams.get('focus') === 'garden-stone') {
           // Garden grouping stone 121.001 beside the main plaza.
           controls.target.set(-1.47, 3.28, -14.84);
