@@ -1812,6 +1812,7 @@
           state.status = 'idle';
           return;
         }
+        const previousRoot = state.root;
         staticRoot.add(root);
         root.updateMatrixWorld(true);
         state.root = root;
@@ -1819,12 +1820,18 @@
         state.currentTier = state.loadingTier;
         state.status = 'loaded';
         window.parkBatchCount += batchCount;
+        if (previousRoot && previousRoot !== root) {
+          disposeChunkRoot(previousRoot);
+          window.parkBatchCount = Math.max(0, window.parkBatchCount - state.previousBatchCount);
+        }
+        state.previousBatchCount = 0;
       } catch (error) {
         console.error(`Chunk ${state.entry.id} failed to load`, error);
-        state.status = 'error';
+        state.status = state.root ? 'loaded' : 'error';
         state.retryAt = performance.now() + 5000;
       } finally {
         state.loadingTier = null;
+        state.previousBatchCount = 0;
         activeChunkLoads -= 1;
         refreshChunkStatus();
         pumpChunkQueue();
@@ -1874,13 +1881,10 @@
         else state.targetTier = tierDistance <= lodThresholds.initial ? 'high' : 'low';
         if (state.keepWanted) state.lastWanted = now;
         if (state.status === 'queued' && !state.wanted) state.status = 'idle';
-        if (state.status === 'loaded' && state.currentTier !== state.targetTier) {
-          disposeChunkRoot(state.root);
-          state.root = null;
-          state.status = 'idle';
-          state.currentTier = null;
-          window.parkBatchCount = Math.max(0, window.parkBatchCount - state.batchCount);
-          state.batchCount = 0;
+        if (state.root && state.currentTier !== state.targetTier && state.status !== 'loading' && state.status !== 'queued') {
+          state.previousBatchCount = state.batchCount;
+          state.status = 'queued';
+          chunkQueue.push(state);
         }
         if (state.status === 'loaded' && !state.keepWanted && now - state.lastWanted > CHUNK_UNLOAD_DELAY) {
           disposeChunkRoot(state.root);
