@@ -71,6 +71,7 @@
   <div id="walk-hint">WASD / arrow keys to walk · hold and drag left mouse to look · Shift to move faster · Esc to return to orbit</div>
   <script type="module">
     import * as THREE from 'three';
+    import { setBuildingsNight } from './buildings-lighting.js';
     import { prepareTree3, updateTree3Theme } from './tree-3-lighting.js';
     import { gardenStoneNight, applyGardenStoneBake } from './garden-stones.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1749,6 +1750,7 @@
       return closest.distanceTo(point);
     }
     function disposeChunkRoot(root) {
+      setBuildingsNight(root, false);
       const geometries = new Set();
       const materials = new Set();
       const textures = new Set();
@@ -1790,7 +1792,7 @@
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
         const chunkVersion = ['park_x2_z0', 'park_x2_z1'].includes(state.entry.id) ? 'tree-3-moonlight-1' : 'garden-stones-1';
-        const gltf = await loader.loadAsync(url + '?v=' + chunkVersion);
+        const gltf = await loader.loadAsync(url + '?v=' + (['park_x-3_z-2', 'park_x-3_z-5'].includes(state.entry.id) ? 'buildings-night-1' : chunkVersion));
         const root = gltf.scene;
         removeExcludedNodes(root);
         root.updateMatrixWorld(true);
@@ -1804,6 +1806,7 @@
         removePark4OldStaticUpdates(root);
         setNightTerrainChunk(root, nightGroundActive);
         const batchCount = batchRepeatedMeshes(root);
+        setBuildingsNight(root, $('night-sky').checked);
         if ((!state.keepWanted && !state.wanted) || state.loadingTier !== state.targetTier) {
           disposeChunkRoot(root);
           state.status = 'idle';
@@ -1961,6 +1964,7 @@
     $('night-sky').addEventListener('change', () => {
       applySkyTheme();
       updateTree3Theme(scene, prototypes, $('night-sky').checked);
+      for (const state of chunkStates.values()) if (state.root) setBuildingsNight(state.root, $('night-sky').checked);
     });
     $('night-ground-bake').addEventListener('change', applyNightGroundMode);
     $('night-plaza-bake').addEventListener('change', applyNightPlazaMode);
@@ -2059,6 +2063,12 @@
           // Garden grouping stone 121.001 beside the main plaza.
           controls.target.set(-1.47, 3.28, -14.84);
           camera.position.copy(controls.target).add(new THREE.Vector3(-2.55, 1.05, 3.15));
+          controls.update();
+          updateCameraClipping();
+        }
+        if (viewParams.get('focus') === 'buildings') {
+          controls.target.set(-21, 10, -44);
+          camera.position.set(-28, 18, -41);
           controls.update();
           updateCameraClipping();
         }
