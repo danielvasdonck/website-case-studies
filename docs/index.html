@@ -165,9 +165,38 @@
     const fillLight = new THREE.DirectionalLight(0xd9e9ff, 0.75);
     fillLight.position.set(70, 55, -85);
     scene.add(fillLight);
+    const pathSurfaces = [];
+    function applyPathLighting(night) {
+      for (const { mesh, dayMaterial, nightMaterial } of pathSurfaces) {
+        mesh.material = night ? nightMaterial : dayMaterial;
+      }
+    }
+
+    function preparePathLighting(root) {
+      const materials = new Map();
+      root.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const dayMaterial = mesh.material;
+        if (!materials.has(dayMaterial)) {
+          const stone = dayMaterial.map;
+          stone.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+          materials.set(dayMaterial, new THREE.MeshBasicMaterial({
+            name: 'Moonlit paving', map: stone, vertexColors: true,
+            side: dayMaterial.side, toneMapped: false
+          }));
+          dayMaterial.map = null;
+          dayMaterial.vertexColors = false;
+          dayMaterial.needsUpdate = true;
+        }
+        pathSurfaces.push({ mesh, dayMaterial, nightMaterial: materials.get(dayMaterial) });
+      });
+      applyPathLighting($('night-sky').checked);
+    }
+
     function applySkyTheme() {
       const night = $('night-sky').checked;
       gardenStoneNight.value = Number(night);
+      applyPathLighting(night);
       scene.background = night ? nightSkyTexture : daySkyColor.clone();
       distanceFog.color.copy(night ? nightFogColor : daySkyColor);
       hemisphereLight.intensity = night ? 0.24 : 1.8;
@@ -1990,7 +2019,7 @@
           loader.loadAsync('./Park_4_plaza_compact.glb'),
           Promise.resolve({ scene: new THREE.Group() }), // Replaced by the current OFFICE BLOCK 02 LOD family.
           loader.loadAsync('./Park_4_turf_surface_low.glb'),
-          loader.loadAsync('./Park_4_paths.glb?v=paths-20261207-evaluated'),
+          loader.loadAsync('./Park_4_paths.glb?v=night-paths-1'),
           loader.loadAsync('./Park4_BRIDGE.glb'),
           loader.loadAsync('./Park4_Landscape_Rock_030.glb'),
           loader.loadAsync('./Park4_Static_Updates_high.glb?v=garden-stones-1'),
@@ -1999,6 +2028,7 @@
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
         ]);
+        preparePathLighting(pathsGltf.scene);
         for (const extra of [compactPlazaGltf.scene, officeBlockGltf.scene, pathsGltf.scene, bridgeGltf.scene, rock030Gltf.scene]) {
           staticRoot.add(extra);
           extra.updateMatrixWorld(true);
