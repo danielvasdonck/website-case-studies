@@ -73,6 +73,8 @@
     import * as THREE from 'three';
     import { setBuildingsNight } from './buildings-lighting.js';
     import { prepareTree3, updateTree3Theme } from './tree-3-lighting.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { shrubNight, applyShrubBake } from './garden-shrubs.js';
     import { gardenStoneNight, applyGardenStoneBake } from './garden-stones.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -196,6 +198,7 @@
     function applySkyTheme() {
       const night = $('night-sky').checked;
       gardenStoneNight.value = Number(night);
+      shrubNight.value = Number(night);
       applyPathLighting(night);
       scene.background = night ? nightSkyTexture : daySkyColor.clone();
       distanceFog.color.copy(night ? nightFogColor : daySkyColor);
@@ -236,6 +239,7 @@
     draco.setDecoderConfig({ type: 'wasm' });
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
+    loader.setMeshoptDecoder(MeshoptDecoder);
     const prototypes = new Map();
     const pending = new Map();
     const instances = [];
@@ -1063,6 +1067,7 @@
       const groups = new Map();
       root.traverse((object) => {
         if (!object.isMesh || object.isSkinnedMesh || object.isInstancedMesh || object.morphTargetInfluences) return;
+        if (object.geometry.hasAttribute('_shrubbake')) applyShrubBake(object);
         if (object.geometry.hasAttribute('_gardenbake')) applyGardenStoneBake(object);
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         if (materials.some((material) => !material || material.transparent || material.transmission > 0)) return;
@@ -1820,8 +1825,7 @@
       refreshChunkStatus();
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
-        const chunkVersion = ['park_x2_z0', 'park_x2_z1'].includes(state.entry.id) ? 'tree-3-moonlight-1' : 'garden-stones-1';
-        const gltf = await loader.loadAsync(url + '?v=' + (['park_x-3_z-2', 'park_x-3_z-5'].includes(state.entry.id) ? 'buildings-night-1' : chunkVersion));
+        const gltf = await loader.loadAsync(url + '?v=shrub-night-1');
         const root = gltf.scene;
         removeExcludedNodes(root);
         root.updateMatrixWorld(true);
@@ -2022,8 +2026,8 @@
           loader.loadAsync('./Park_4_paths.glb?v=night-paths-1'),
           loader.loadAsync('./Park4_BRIDGE.glb'),
           loader.loadAsync('./Park4_Landscape_Rock_030.glb'),
-          loader.loadAsync('./Park4_Static_Updates_high.glb?v=garden-stones-1'),
-          loader.loadAsync('./Park4_Static_Updates_low.glb?v=garden-stones-1'),
+          loader.loadAsync('./Park4_Static_Updates_high.glb?v=shrub-night-1'),
+          loader.loadAsync('./Park4_Static_Updates_low.glb?v=shrub-night-1'),
           loader.loadAsync('./Park4_Night_Landscape.glb?v=20261125-purple-2k'),
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
@@ -2093,6 +2097,12 @@
         // Optional close view for sharing the updated tree; normal entry stays unchanged.
         const viewParams = new URLSearchParams(location.search);
         const focusFamily = { 'tree-3': 'tree_3', 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
+        if (viewParams.get('focus') === 'garden-shrub') {
+          controls.target.set(-4.96, 3.43, 27.29);
+          camera.position.set(-2.4, 5.15, 23.5);
+          controls.update();
+          updateCameraClipping();
+        }
         if (viewParams.get('focus') === 'garden-stone') {
           // Garden grouping stone 121.001 beside the main plaza.
           controls.target.set(-1.47, 3.28, -14.84);
