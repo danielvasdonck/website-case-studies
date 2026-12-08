@@ -196,8 +196,34 @@
       applyPathLighting($('night-sky').checked);
     }
 
+    const pondSurfaces = new Map();
+    let pondNightMaterial;
+    function updatePondLighting(night) {
+      for (const [mesh, original] of pondSurfaces) {
+        mesh.material = night && pondNightMaterial ? pondNightMaterial : original;
+      }
+    }
+    function registerPond(root) {
+      root.traverse(mesh => {
+        if (mesh.material?.userData.parkPond) pondSurfaces.set(mesh, mesh.material);
+      });
+      if (!pondNightMaterial && pondSurfaces.size) {
+        const map = new THREE.TextureLoader().load('./textures/pond-night-ripples.webp', () => {
+          updatePondLighting($('night-sky').checked);
+        });
+        map.flipY = false;
+        map.channel = 1;
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        pondNightMaterial = new THREE.MeshBasicMaterial({
+          name: 'Pond | baked night water', map, side: THREE.DoubleSide, toneMapped: false
+        });
+      }
+      if (pondNightMaterial?.map.image) updatePondLighting($('night-sky').checked);
+    }
     function applySkyTheme() {
       const night = $('night-sky').checked;
+      updatePondLighting(night);
       gardenStoneNight.value = Number(night);
       shrubNight.value = Number(night);
       templeNight.value = Number(night);
@@ -1846,6 +1872,10 @@
       const materials = new Set();
       const textures = new Set();
       root.traverse((object) => {
+        if (pondSurfaces.has(object)) {
+          object.material = pondSurfaces.get(object);
+          pondSurfaces.delete(object);
+        }
         if (object.geometry) geometries.add(object.geometry);
         const list = Array.isArray(object.material) ? object.material : object.material ? [object.material] : [];
         for (const material of list) {
@@ -1882,7 +1912,7 @@
       refreshChunkStatus();
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
-        const version = state.entry.id === 'park_x-3_z-5' ? 'mirai-pine-cleanup-1' : 'shore-night-1';
+        const version = state.entry.id === 'park_x-1_z1' ? 'pond-night-1' : state.entry.id === 'park_x-3_z-5' ? 'mirai-pine-cleanup-1' : 'shore-night-1';
         const gltf = await loader.loadAsync(url + '?v=' + version);
         const root = gltf.scene;
         removeExcludedNodes(root);
@@ -1904,6 +1934,7 @@
           state.status = 'idle';
           return;
         }
+        if (state.entry.id === 'park_x-1_z1') registerPond(root);
         const previousRoot = state.root;
         staticRoot.add(root);
         root.updateMatrixWorld(true);
@@ -2164,6 +2195,12 @@
             controls.update();
             updateCameraClipping();
           }
+        }
+        if (viewParams.get('focus') === 'pond') {
+          controls.target.set(-44, 1.4, 9);
+          camera.position.set(-41, 15, 31);
+          controls.update();
+          updateCameraClipping();
         }
         if (viewParams.get('focus') === 'shore-stone') {
           controls.target.set(41.860, 2.103, 28.257);
