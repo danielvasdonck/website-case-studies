@@ -75,7 +75,7 @@
     import { prepareTree3, updateTree3Theme } from './tree-3-lighting.js';
     import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
     import { templeNight, prepareTemple } from './temple-night.js';
-    import { shrubNight, applyShrubBake } from './garden-shrubs.js';
+    import { shrubNight, applyShrubBake } from './garden-shrubs.js?v=grass-night-1';
     import { gardenStoneNight, applyGardenStoneBake } from './garden-stones.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -1118,6 +1118,7 @@
       const groups = new Map();
       root.traverse((object) => {
         if (!object.isMesh || object.isSkinnedMesh || object.isInstancedMesh || object.morphTargetInfluences) return;
+        if (object.geometry.hasAttribute('_grassbake')) applyShrubBake(object, '_grassbake');
         if (object.geometry.hasAttribute('_shrubbake')) applyShrubBake(object);
         if (object.geometry.hasAttribute('_gardenbake')) applyGardenStoneBake(object);
         const materials = Array.isArray(object.material) ? object.material : [object.material];
@@ -1881,7 +1882,7 @@
       refreshChunkStatus();
       try {
         const url = state.loadingTier === 'low' && state.entry.lowFile ? state.entry.lowFile : state.entry.file;
-        const version = state.entry.id === 'park_x-3_z-5' ? 'mirai-pine-cleanup-1' : 'shrub-night-1';
+        const version = state.entry.id === 'park_x-3_z-5' ? 'mirai-pine-cleanup-1' : 'grass-night-1';
         const gltf = await loader.loadAsync(url + '?v=' + version);
         const root = gltf.scene;
         removeExcludedNodes(root);
@@ -2163,6 +2164,12 @@
             controls.update();
             updateCameraClipping();
           }
+        }
+        if (viewParams.get('focus') === 'grass-patch') {
+          controls.target.set(37.7, 3.65, 1.6);
+          camera.position.set(38.5, 4.0, 5.5);
+          controls.update();
+          updateCameraClipping();
         }
         if (viewParams.get('focus') === 'garden-shrub') {
           controls.target.set(-4.96, 3.43, 27.29);

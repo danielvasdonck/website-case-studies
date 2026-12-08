@@ -1,20 +1,20 @@
 export const shrubNight = { value: 1 };
 const materials = new WeakMap();
 
-export function applyShrubBake(mesh) {
+export function applyShrubBake(mesh, attribute = '_shrubbake') {
   const source = mesh.material;
   if (!materials.has(source)) {
     const material = source.clone();
-    material.customProgramCacheKey = () => 'garden-edge-shrub-night-1';
+    material.customProgramCacheKey = () => attribute === '_grassbake' ? 'grass-patch-night-1' : 'garden-edge-shrub-night-1';
     material.onBeforeCompile = shader => {
       shader.uniforms.shrubNight = shrubNight;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', `
         #include <common>
-        attribute vec4 _shrubbake;
+        attribute vec4 ${attribute};
         varying vec4 vShrubLight;
       `).replace('#include <begin_vertex>', `
         #include <begin_vertex>
-        vShrubLight = vec4(_shrubbake.rgb * _shrubbake.rgb * vec3(0.97, 0.87, 0.72), _shrubbake.a);
+        vShrubLight = vec4(${attribute}.rgb * ${attribute}.rgb * ${attribute === '_grassbake' ? 'vec3(1.0)' : 'vec3(0.97, 0.87, 0.72)'}, ${attribute}.a);
       `);
       shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `
         #include <common>
