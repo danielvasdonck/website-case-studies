@@ -336,8 +336,8 @@
     function applyViewRange(force = false) {
       const enabled = $('distance-haze').checked;
       const effectiveRange = effectiveViewRange();
-      const desiredFar = enabled ? effectiveRange * 0.72 : Math.max(1800, viewRange.max * 8);
-      const desiredNear = enabled ? effectiveRange * 0.42 : 0;
+      const desiredFar = enabled ? effectiveRange * 0.66 : Math.max(1800, viewRange.max * 8);
+      const desiredNear = enabled ? effectiveRange * 0.39 : 0;
       if (enabled) {
         distanceFog.near = desiredNear;
         distanceFog.far = desiredFar;
