@@ -1025,7 +1025,7 @@
                 position.y >= min.y && position.y <= max.y &&
                 position.z >= min.z && position.z <= max.z;
             }
-            if (discard) { removed = true; window.miraiPineTrianglesRemoved = (window.miraiPineTrianglesRemoved || 0) + 1; }
+            if (discard) removed = true;
             else keep.push(original[i], original[i + 1], original[i + 2]);
           }
           if (keep.length > start) groups.push({ start, count: keep.length - start, materialIndex: group.materialIndex });
@@ -1040,6 +1040,7 @@
         object.geometry = trimmed;
       });
     }
+
     function removePark4OldStaticUpdates(root) {
       const removedObjects = [];
       if (!park4StaticUpdateBoxes.length) return 0;
@@ -2197,7 +2198,6 @@
         setTimeout(() => { $('progress-wrap').style.opacity = '0.35'; }, 1200);
       } catch (error) { fail(error); }
     }
-    window.inspectMirai = { camera, controls };
     start();
   </script>
 </body>
