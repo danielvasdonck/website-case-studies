@@ -1635,8 +1635,12 @@
       walkRaycaster.near = 0;
       walkRaycaster.far = 250;
       walkRaycaster.set(new THREE.Vector3(x, 120, z), walkDown);
-      const hit = walkRaycaster.intersectObject(ground, true)[0];
-      return hit ? hit.point.y : null;
+      const turfHit = walkRaycaster.intersectObject(ground, true)[0];
+      const terrainHit = nightLandscapeRoot
+        ? walkRaycaster.intersectObject(nightLandscapeRoot, true)[0]
+        : null;
+      if (turfHit && terrainHit) return Math.max(turfHit.point.y, terrainHit.point.y);
+      return turfHit?.point.y ?? terrainHit?.point.y ?? null;
     }
 
     function spawnWalkCamera() {
