@@ -72,6 +72,7 @@
   <script type="module">
     import * as THREE from 'three';
     import { setBuildingsNight } from './buildings-lighting.js';
+    import { prepareTree, updateTreeTheme } from './tree-lighting.js';
     import { prepareTree3, updateTree3Theme } from './tree-3-lighting.js';
     import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
     import { templeNight, prepareTemple } from './temple-night.js';
@@ -90,7 +91,7 @@
 
       mossy_stone: { label: 'Mossy stone', files: { high: './lods/mossy_stone_night/mossy_stone_high_night.glb', mid: './lods/mossy_stone_night/mossy_stone_mid_night.glb', low: './lods/mossy_stone_night/mossy_stone_low_night.glb' } },
 
-      tree:       { label: 'Tree',       files: { high: './lods/tree/tree_high.glb',             mid: './lods/tree/tree_mid.glb',             low: './lods/tree/tree_low_simplified.glb' } },
+      tree:       { label: 'Tree',       files: { high: './lods/tree/tree_high.glb?v=moonlit-1',             mid: './lods/tree/tree_mid.glb?v=moonlit-1',             low: './lods/tree/tree_low_simplified.glb?v=moonlit-1' } },
       yellow_tree:{ label: 'Yellow tree',files: { high: './lods/yellow_tree_night/yellow_tree_high_night.glb',mid: './lods/yellow_tree_night/yellow_tree_mid_night.glb',low: './lods/yellow_tree_night/yellow_tree_low_night.glb' } },
       pine:       { label: 'Pine',       files: { high: './lods/pine_night/pine_high_night.glb', mid: './lods/pine_night/pine_mid_night.glb', low: './lods/pine_night/pine_low_night.glb' } },
       lantern:    { label: 'Lantern',    files: { high: './lods/lantern_night/lantern_high_night.glb', mid: './lods/lantern_night/lantern_mid_night.glb', low: './lods/lantern_night/lantern_low_night.glb' } },
@@ -1250,6 +1251,7 @@
         const root = gltf.scene;
         removeExcludedNodes(root);
         if (family === 'japanese_temple') prepareTemple(root);
+        if (family === 'tree') prepareTree(root, $('night-sky').checked);
         if (family === 'tree_3') prepareTree3(root, $('night-sky').checked);
         if (family === 'lantern') {
           const bakedMaterials = new Map();
@@ -2090,6 +2092,7 @@
     });
     $('night-sky').addEventListener('change', () => {
       applySkyTheme();
+      updateTreeTheme(scene, prototypes, $('night-sky').checked);
       updateTree3Theme(scene, prototypes, $('night-sky').checked);
       for (const state of chunkStates.values()) if (state.root) setBuildingsNight(state.root, $('night-sky').checked);
     });
