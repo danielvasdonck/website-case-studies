@@ -471,7 +471,9 @@
         const day = mesh.material;
         day.vertexColors = false;
         const night = new THREE.MeshBasicMaterial({
-          color: day.color, vertexColors: true, side: day.side, toneMapped: false
+          // Linear RGB correction sampled from the two moonlit paving surfaces.
+          color: day.color.clone().multiply(new THREE.Color(0.57, 0.71, 1.07)),
+          vertexColors: true, side: day.side, toneMapped: false
         });
         compactPlazaSurfaces.push({mesh, day, night});
       });
