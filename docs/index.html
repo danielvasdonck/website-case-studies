@@ -2189,7 +2189,7 @@
         fitPark(false);
         // Optional close view for sharing the updated tree; normal entry stays unchanged.
         const viewParams = new URLSearchParams(location.search);
-        const focusFamily = { 'tree-3': 'tree_3', 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
+        const focusFamily = { 'tree': 'tree', 'tree-3': 'tree_3', 'yellow-tree': 'yellow_tree', 'black-pine': 'pine', 'pine-forked': 'pine_forked', 'pine-02': 'pine_02', 'crimson-maple': 'japanese_maple', 'lantern': 'lantern', 'pagoda': 'pagoda', 'mossy-stone': 'mossy_stone', 'office-02': 'office02' }[viewParams.get('focus')];
         if (viewParams.get('focus') === 'temple') {
           const temple = instances.find(instance => instance.family === 'japanese_temple');
           if (temple) {
@@ -2252,6 +2252,7 @@
               size.y * (trunkView ? 0.035 : 0.12),
               size.y * (trunkView ? 0.27 : 1.20)
             );
+            if (focusFamily === 'tree' && !trunkView) cameraOffset.set(-size.y * 1.48, size.y * 0.04, -size.y * 0.22);
             if (focusFamily === 'office02') cameraOffset.set(size.y * 0.85, size.y * 0.28, -size.y * 1.4);
             if (focusFamily !== 'yellow_tree') cameraOffset.applyQuaternion(tree.host.quaternion);
             camera.position.copy(target).add(cameraOffset);
