@@ -62,7 +62,7 @@
       <label><input id="adaptive-distance" type="checkbox" checked> Adapt range to FPS</label>
       <label title="Changes the sky, haze, and park-wide ambient light for a night scene."><input id="night-sky" type="checkbox" checked> Night skybox preview</label>
       <label title="Uses Blender-baked night colour on the Landscape and Turf surface. Turn off to compare the original ground."><input id="night-ground-bake" type="checkbox" checked> Baked night ground</label>
-      <label title="Switches the main plaza between its baked night appearance and original appearance."><input id="night-plaza-bake" type="checkbox" checked> Baked night PLAZA</label>
+      <label title="Switches both plazas between its baked night appearance and original appearance."><input id="night-plaza-bake" type="checkbox" checked> Baked night PLAZA</label>
       <label title="Keeps lower Yellow Tree leaves brighter and softly darkens the upper canopy."><input id="yellow-leaf-gradient" type="checkbox" checked> Tree leaf gradient</label>
     </div>
     <div id="lodnote">Orbit: drag to orbit, right-drag to pan, wheel to zoom. Walk: click Walk mode, use WASD or arrow keys to move, hold and drag the left mouse button to look, hold Shift to move faster, and press Esc or click Exit walk to return. Walk mode moves independently of an orbit target. Night preview uses baked lighting on the ground, PLAZA, Yellow Trees, Japanese Crimson Maples and Black Pines. Elevated views keep the turf detailed and extend the horizon range to avoid hard terrain cuts.</div>
@@ -460,7 +460,25 @@
     function usesBakedPlaza(instance) {
       return !!nightPlazaRoot && $('night-plaza-bake').checked && isMainPlazaInstance(instance);
     }
+    const compactPlazaSurfaces = [];
+    function applyCompactPlazaMode() {
+      const baked = $('night-plaza-bake').checked;
+      for (const {mesh, day, night} of compactPlazaSurfaces) mesh.material = baked ? night : day;
+    }
+    function prepareCompactPlaza(root) {
+      root.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const day = mesh.material;
+        day.vertexColors = false;
+        const night = new THREE.MeshBasicMaterial({
+          color: day.color, vertexColors: true, side: day.side, toneMapped: false
+        });
+        compactPlazaSurfaces.push({mesh, day, night});
+      });
+      applyCompactPlazaMode();
+    }
     function applyNightPlazaMode() {
+      applyCompactPlazaMode();
       if (nightPlazaRoot) nightPlazaRoot.visible = $('night-plaza-bake').checked;
       for (const instance of instances) {
         if (!isMainPlazaInstance(instance)) continue;
@@ -2113,7 +2131,7 @@
         initializeChunks(manifest);
         setStatus('Loading current Park 4 paths, garden meshes, buildings, bridge, and turf…', 30);
         const [compactPlazaGltf, officeBlockGltf, turfLowGltf, pathsGltf, bridgeGltf, rock030Gltf, updatesHighGltf, updatesLowGltf, nightLandscapeGltf, nightTurfLowGltf, nightPlazaGltf] = await Promise.all([
-          loader.loadAsync('./Park_4_plaza_compact.glb?v=compact-plaza-20261208-1'),
+          loader.loadAsync('./Park_4_plaza_compact.glb?v=compact-moonlight-1'),
           Promise.resolve({ scene: new THREE.Group() }), // Replaced by the current OFFICE BLOCK 02 LOD family.
           loader.loadAsync('./Park_4_turf_surface_low.glb'),
           loader.loadAsync('./Park_4_paths.glb?v=paths-20261208-updated-1'),
@@ -2125,6 +2143,7 @@
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
         ]);
+        prepareCompactPlaza(compactPlazaGltf.scene);
         preparePathLighting(pathsGltf.scene);
         for (const extra of [compactPlazaGltf.scene, officeBlockGltf.scene, pathsGltf.scene, bridgeGltf.scene, rock030Gltf.scene]) {
           staticRoot.add(extra);
@@ -2198,6 +2217,12 @@
             controls.update();
             updateCameraClipping();
           }
+        }
+        if (viewParams.get('focus') === 'compact-plaza') {
+          controls.target.set(12.91, 2.98, 41.36);
+          camera.position.set(3.4, 10.5, 50.3);
+          controls.update();
+          updateCameraClipping();
         }
         if (viewParams.get('focus') === 'pond') {
           controls.target.set(-44, 1.4, 9);
