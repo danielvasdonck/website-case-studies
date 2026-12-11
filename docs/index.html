@@ -2138,7 +2138,7 @@
           loader.loadAsync('./Park4_Static_Updates_low.glb?v=shrub-night-1'),
           loader.loadAsync('./Park4_Night_Landscape.glb?v=20261125-purple-2k'),
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
-          loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
+          loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=main-path-paving-1')
         ]);
 
         preparePathLighting(pathsGltf.scene);
@@ -2166,7 +2166,10 @@
         staticRoot.add(nightTurfLowRoot);
         nightTurfLowRoot.updateMatrixWorld(true);
         applyNightGroundMode();
-        nightPlazaRoot = makeBakedNightRoot(nightPlazaGltf.scene, 'Park 4 baked night PLAZA');
+        nightPlazaRoot = nightPlazaGltf.scene;
+        nightPlazaRoot.traverse(mesh => {
+          if (mesh.isMesh) mesh.material = pathSurfaces[0].nightMaterial;
+        });
         nightPlazaRoot.visible = $('night-plaza-bake').checked;
         staticRoot.add(nightPlazaRoot);
         nightPlazaRoot.updateMatrixWorld(true);
@@ -2216,6 +2219,7 @@
             updateCameraClipping();
           }
         }
+        if (viewParams.get('focus') === 'main-plaza') document.getElementById('fit-plaza').click();
         if (viewParams.get('focus') === 'compact-plaza') {
           controls.target.set(12.91, 2.98, 41.36);
           camera.position.set(3.4, 10.5, 50.3);
