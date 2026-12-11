@@ -472,7 +472,7 @@
         day.vertexColors = false;
         const night = new THREE.MeshBasicMaterial({
           // Preserve the tile values while giving the night stone a slate-blue base.
-          color: new THREE.Color(0.42, 0.66, 1.20).multiplyScalar(day.color.r * 0.2126 + day.color.g * 0.7152 + day.color.b * 0.0722),
+          color: new THREE.Color(0.49, 0.65, 1.03).multiplyScalar(day.color.r * 0.2126 + day.color.g * 0.7152 + day.color.b * 0.0722),
           vertexColors: true, side: day.side, toneMapped: false
         });
         compactPlazaSurfaces.push({mesh, day, night});
