@@ -465,16 +465,11 @@
       const baked = $('night-plaza-bake').checked;
       for (const {mesh, day, night} of compactPlazaSurfaces) mesh.material = baked ? night : day;
     }
-    function prepareCompactPlaza(root) {
+    function prepareCompactPlaza(root, night) {
       root.traverse(mesh => {
         if (!mesh.isMesh) return;
         const day = mesh.material;
         day.vertexColors = false;
-        const night = new THREE.MeshBasicMaterial({
-          // Preserve the tile values while giving the night stone a slate-blue base.
-          color: new THREE.Color(0.49, 0.65, 1.03).multiplyScalar(day.color.r * 0.2126 + day.color.g * 0.7152 + day.color.b * 0.0722),
-          vertexColors: true, side: day.side, toneMapped: false
-        });
         compactPlazaSurfaces.push({mesh, day, night});
       });
       applyCompactPlazaMode();
@@ -2133,7 +2128,7 @@
         initializeChunks(manifest);
         setStatus('Loading current Park 4 paths, garden meshes, buildings, bridge, and turf…', 30);
         const [compactPlazaGltf, officeBlockGltf, turfLowGltf, pathsGltf, bridgeGltf, rock030Gltf, updatesHighGltf, updatesLowGltf, nightLandscapeGltf, nightTurfLowGltf, nightPlazaGltf] = await Promise.all([
-          loader.loadAsync('./Park_4_plaza_compact.glb?v=compact-moonlight-1'),
+          loader.loadAsync('./Park_4_plaza_compact.glb?v=compact-path-paving-1'),
           Promise.resolve({ scene: new THREE.Group() }), // Replaced by the current OFFICE BLOCK 02 LOD family.
           loader.loadAsync('./Park_4_turf_surface_low.glb'),
           loader.loadAsync('./Park_4_paths.glb?v=paths-20261208-updated-1'),
@@ -2145,8 +2140,9 @@
           loader.loadAsync('./Park4_Night_Turf_Low.glb?v=20261125-purple-1k'),
           loader.loadAsync('./Park4_Night_Plaza_Visible.glb?v=20261125-visible-replacement-2')
         ]);
-        prepareCompactPlaza(compactPlazaGltf.scene);
+
         preparePathLighting(pathsGltf.scene);
+        prepareCompactPlaza(compactPlazaGltf.scene, pathSurfaces[0].nightMaterial);
         for (const extra of [compactPlazaGltf.scene, officeBlockGltf.scene, pathsGltf.scene, bridgeGltf.scene, rock030Gltf.scene]) {
           staticRoot.add(extra);
           extra.updateMatrixWorld(true);
